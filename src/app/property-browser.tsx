@@ -23,10 +23,10 @@ export default function PropertyBrowser() {
   if (sort === "high") filtered.sort((a,b) => b.rent-a.rent);
   const reset = () => { setLocation(""); setType(""); setBudget(1500); setSort("recommended"); setSavedOnly(false); };
 
-  return <section id="homes" className="bg-white px-5 py-16 sm:px-8 lg:py-20">
+  return <section id="sample-homes" className="bg-white px-5 py-16 sm:px-8 lg:py-20">
     <div className="mx-auto max-w-7xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">Find your next home</h2><p className="mt-2 text-slate-600">Explore six illustrative listings. These are not available rentals.</p></div>
+        <div><h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">Try the sample property search</h2><p className="mt-2 text-slate-600">Explore six illustrative listings. These are not available rentals.</p></div>
         <button type="button" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)} className={"rounded-full border px-4 py-2 font-semibold "+(savedOnly?"bg-navy text-white":"border-slate-200 text-navy")}>Saved homes ({saved.length})</button>
       </div>
       <div className="my-8 grid gap-4 rounded-2xl border border-slate-200 bg-background p-5 sm:grid-cols-2 lg:grid-cols-4">

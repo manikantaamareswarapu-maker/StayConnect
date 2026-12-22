@@ -1,3 +1,5 @@
+import AccountPanel from "./account-panel";
+import LiveHomes from "./live-homes";
 import PropertyBrowser from "./property-browser";
 import AgentImport from "./agent-import";
 
@@ -19,11 +21,12 @@ export default function Home() {
             <a href="#homes">Find a Home</a>
             <a href="#how-it-works">How It Works</a>
             <a href="#agents">For Agents</a>
+            <a href="#account">My account</a>
           </nav>
 
-          <a href="#agents"
+          <a href="#account"
             className="rounded-xl bg-navy px-3 py-3 text-xs sm:px-5 sm:text-sm font-semibold text-white hover:opacity-90">
-            List a Property
+            Sign in / Join
           </a>
 
         </div>
@@ -78,6 +81,7 @@ export default function Home() {
 
       </section>
 
+      <LiveHomes />
       <PropertyBrowser />
 
       <section id="how-it-works" className="px-6 py-16 text-center">
@@ -87,6 +91,7 @@ export default function Home() {
         <div className="mx-auto mt-8 grid max-w-5xl gap-4 text-left md:grid-cols-3">{[["Browse homes","Compare rent, location and housing type without an account."],["Contact an agent","Contact details will appear on approved live listings."],["Arrange your viewing","Confirm costs and availability directly with the authorized agent."]].map(([title,copy],i)=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="text-sm font-bold text-[#466b58]">0{i+1}</span><h3 className="mt-3 text-xl font-bold text-navy">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{copy}</p></article>)}</div>
       </section>
 
+      <AccountPanel />
       <AgentImport />
 
       <footer className="bg-white px-6 py-8 text-center text-sm text-slate-500">
