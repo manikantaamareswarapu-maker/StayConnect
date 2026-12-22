@@ -1,16 +1,17 @@
+import PropertyBrowser from "./property-browser";
+import AgentImport from "./agent-import";
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <main id="top" className="min-h-screen bg-background">
 
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
-          <a href="/" className="flex items-center gap-3">
-            <div className="rounded-xl bg-navy px-3 py-2 text-2xl text-white">
-              ⌂
-            </div>
-            <span className="text-2xl font-extrabold text-navy">
-              Stay<span className="text-sage">Connect</span>
+          <a href="#top" className="flex items-center gap-3">
+            <span className="brand-mark" aria-hidden="true"><span /></span>
+            <span className="text-xl font-extrabold text-navy sm:text-2xl">
+              Stay<span className="text-[#466b58]">Connect</span>
             </span>
           </a>
 
@@ -21,7 +22,7 @@ export default function Home() {
           </nav>
 
           <a href="#agents"
-            className="rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white hover:opacity-90">
+            className="rounded-xl bg-navy px-3 py-3 text-xs sm:px-5 sm:text-sm font-semibold text-white hover:opacity-90">
             List a Property
           </a>
 
@@ -35,7 +36,7 @@ export default function Home() {
             PARIS & ÎLE-DE-FRANCE
           </p>
 
-          <h1 className="text-5xl font-extrabold leading-tight tracking-tight text-navy md:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl md:text-6xl">
             Your new home.
             <br />
             Your new beginning.
@@ -66,7 +67,7 @@ export default function Home() {
         </div>
 
         <div
-          className="min-h-[460px] rounded-3xl bg-slate-200 bg-cover bg-center shadow-xl"
+          className="min-h-[300px] sm:min-h-[460px] rounded-3xl bg-slate-200 bg-cover bg-center shadow-xl"
           role="img"
           aria-label="Illustrative furnished apartment interior"
           style={{
@@ -77,32 +78,16 @@ export default function Home() {
 
       </section>
 
-      <section id="homes" className="bg-white px-6 py-16 text-center">
-        <h2 className="text-3xl font-bold text-navy">
-          Find your next home
-        </h2>
-        <p className="mt-3 text-slate-600">
-          Explore studios, shared apartments and student residences.
-        </p>
-      </section>
+      <PropertyBrowser />
 
       <section id="how-it-works" className="px-6 py-16 text-center">
         <h2 className="text-3xl font-bold text-navy">
           How StayConnect Works
         </h2>
-        <p className="mt-3 text-slate-600">
-          Discover a property, contact the agent and arrange your viewing.
-        </p>
+        <div className="mx-auto mt-8 grid max-w-5xl gap-4 text-left md:grid-cols-3">{[["Browse homes","Compare rent, location and housing type without an account."],["Contact an agent","Contact details will appear on approved live listings."],["Arrange your viewing","Confirm costs and availability directly with the authorized agent."]].map(([title,copy],i)=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="text-sm font-bold text-[#466b58]">0{i+1}</span><h3 className="mt-3 text-xl font-bold text-navy">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{copy}</p></article>)}</div>
       </section>
 
-      <section id="agents" className="bg-navy px-6 py-16 text-center text-white">
-        <h2 className="text-3xl font-bold">
-          Connect with international students
-        </h2>
-        <p className="mt-3 text-slate-200">
-          A dedicated platform for authorized property agents.
-        </p>
-      </section>
+      <AgentImport />
 
       <footer className="bg-white px-6 py-8 text-center text-sm text-slate-500">
         © 2026 StayConnect. All rights reserved.
