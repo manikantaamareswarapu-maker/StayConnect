@@ -50,7 +50,7 @@ section[id] { scroll-margin-top: 85px; }
   background: url("/stayconnect-logo.svg") center / contain no-repeat;
 }
 .brand-mark > span { display: none; }
-.brand-mark + span > span { color: #087F79; margin-left: .14em; }
+.brand-mark + span > span { color: var(--navy); margin-left: .14em; }
 @media (min-width: 640px) {
   .brand-mark { width: 48px; height: 48px; }
 }
