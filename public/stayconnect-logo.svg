@@ -1,8 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 96" fill="none">
-  <path d="M75 11h10v25H75z" fill="#1E3A5F"/>
-  <path d="M9 42 50 8l41 34" stroke="#1E3A5F" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M22 45v39h17V66c0-17 10-28 25-35" stroke="#7BA08C" stroke-width="8" stroke-linejoin="miter"/>
-  <path d="M78 45v39H62V68" stroke="#7BA08C" stroke-width="8" stroke-linejoin="miter"/>
-  <path d="M35 31c11 1 21 7 28 17" stroke="#7BA08C" stroke-width="8" stroke-linecap="butt"/>
-  <circle cx="64" cy="57" r="6.8" fill="#E07A5F"/>
+  <defs>
+    <linearGradient id="roof" x1="8" y1="8" x2="92" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#214687"/>
+      <stop offset="1" stop-color="#438FE1"/>
+    </linearGradient>
+    <linearGradient id="arches" x1="22" y1="84" x2="65" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087F79"/>
+      <stop offset="1" stop-color="#56B889"/>
+    </linearGradient>
+    <linearGradient id="dot" x1="59" y1="63" x2="70" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E95B42"/>
+      <stop offset="1" stop-color="#FFB54D"/>
+    </linearGradient>
+  </defs>
+  <path d="M75 11h10v25H75z" fill="#3678CB"/>
+  <path d="M9 42 50 8l41 34" stroke="url(#roof)" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M22 45v39h17V66c0-17 10-28 25-35" stroke="url(#arches)" stroke-width="8" stroke-linejoin="miter"/>
+  <path d="M78 45v39H62V68" stroke="url(#arches)" stroke-width="8" stroke-linejoin="miter"/>
+  <path d="M35 31c11 1 21 7 28 17" stroke="url(#arches)" stroke-width="8" stroke-linecap="butt"/>
+  <circle cx="64" cy="57" r="6.8" fill="url(#dot)"/>
 </svg>
