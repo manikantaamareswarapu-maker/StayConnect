@@ -27,3 +27,7 @@ test("sorts without mutating input", () => {
   assert.deepEqual(filterHomes(homes,{...filters,sort:"low"}).map(h=>h.monthly_rent),[300,400,550]);
   assert.deepEqual(homes.map(h=>h.monthly_rent),[300,550,400]);
 });
+test("availability and fee filters exclude unspecified values", () => {
+  const withDates = homes.map((h,i)=>({...h,availability_date:i===0?"2027-01-01":i===1?null:"2027-02-01",agency_fee:i===0?0:null}));
+  assert.deepEqual(filterHomes(withDates,{...filters,moveIn:"2027-01-10",noFee:true}),[withDates[0]]);
+});

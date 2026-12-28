@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import EnquiryPanel from "../enquiry-panel";
 import PropertyPhotos, { signedPhotoURLs } from "../property-photos";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
@@ -140,6 +141,7 @@ export default function AdminPage(){
           {[["Saved profiles",data.profiles.length],["Pending agents",data.agents.filter(a=>a.verification_status==="pending").length],["Listings awaiting review",data.properties.filter(p=>p.status==="pending").length],["Published listings",data.properties.filter(p=>p.status==="published"&&data.agents.some(a=>a.user_id===p.agent_id&&a.verification_status==="verified")).length]].map(([title,count])=><div key={title} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-xs font-semibold text-slate-600">{title}</p><p className="mt-2 text-3xl font-extrabold text-navy">{count}</p></div>)}
         </div>
         <p className="mt-2 text-xs text-slate-500">Pilot overview based on up to 200 records per section; profiles count only users who saved a display name.</p>
+        <a href="#enquiries" className="mt-5 inline-block text-sm font-bold text-navy underline">View enquiries &amp; safety reports</a>
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
           <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">{(["agents","properties","profiles"] as Tab[]).map(t=><button key={t} type="button" aria-pressed={tab===t} className={tab===t?primary:button} onClick={()=>changeTab(t)}>{t==="agents"?"Agent applications":t==="properties"?"Property moderation":"Saved profiles"}</button>)}</div>
           <div className="mt-5 flex flex-wrap items-end gap-3"><label className="field-label flex-1 min-w-[180px]">Search<input placeholder={tab==="properties"?"Listing or city":tab==="agents"?"Business name or phone":"Display name"} value={search} onChange={e=>setSearch(e.target.value)}/></label>{tab!=="profiles"&&<label className="field-label">Status<select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All statuses</option>{states.map(s=><option key={s} value={s}>{label(s)}</option>)}</select></label>}</div>
@@ -174,5 +176,6 @@ export default function AdminPage(){
         </div>
       </>}
     </div>
+    {current?.allowed && data&&<EnquiryPanel mode="admin"/>}
   </main>;
 }

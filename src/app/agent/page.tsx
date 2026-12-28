@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import EnquiryPanel from "../enquiry-panel";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
 import { getSupabase, supabaseConfigured } from "../../lib/supabase-browser";
 import PropertyPhotos from "../property-photos";
@@ -21,6 +22,7 @@ const propertyFields="id,title,description,housing_type,city,postal_code,monthly
 
 export default function AgentPage(){
   const [user,setUser]=useState<User|null>(null);
+  const previousUser=useRef<string|null>(null);
   const [ready,setReady]=useState(!supabaseConfigured);
   const [account,setAccount]=useState<Account|null>(null);
   const [version,setVersion]=useState(0);
@@ -34,8 +36,7 @@ export default function AgentPage(){
   const [notice,setNotice]=useState("");
   useEffect(()=>{
     const client=getSupabase();if(!client)return;let active=true;
-    const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{if(active){setUser(session?.user??null);setReady(true);}});
-    void client.auth.getUser().then(({data})=>{if(active){setUser(data.user);setReady(true);}});
+    const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{if(!active)return;const next=session?.user??null;if(previousUser.current!==(next?.id??null)){setAccount(null);setSelected(null);setEditor(null);setNotice("");setError("");}previousUser.current=next?.id??null;setUser(next);setReady(true);});
     return()=>{active=false;subscription.unsubscribe();};
   },[]);
   const userId=user?.id;
@@ -110,6 +111,7 @@ export default function AgentPage(){
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><p className="text-slate-600">{current.business} · Verified agent</p><div className="flex flex-wrap gap-2"><Link className={button} href="/#agents">Import WhatsApp listing</Link><button disabled={busy||photosBusy} className={primary} onClick={()=>openEditor()}>+ New property</button></div></div>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">{[["Drafts",properties.filter(editable).length],["Under review",properties.filter(p=>p.status==="pending").length],["Published",properties.filter(p=>p.status==="published").length],["Rented",properties.filter(p=>p.status==="rented").length]].map(([l,n])=><div key={l} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-xs font-semibold text-slate-600">{l}</p><p className="mt-2 text-3xl font-extrabold text-navy">{n}</p></div>)}</div>
         {notice&&<p role="status" className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{notice}</p>}{error&&<p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-900">{error}</p>}
+        <a href="#enquiries" className="mt-5 inline-block text-sm font-bold text-navy underline">View student enquiries</a>
         <div className="mt-7 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
           <section className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-extrabold text-navy">My properties</h2><button disabled={busy||photosBusy} className={button} onClick={()=>setVersion(v=>v+1)}>Refresh</button></div>
@@ -142,5 +144,6 @@ export default function AgentPage(){
         </div>
       </>}
     </div>
+    {current?.status==="verified"&&<EnquiryPanel mode="agent"/>}
   </main>;
 }

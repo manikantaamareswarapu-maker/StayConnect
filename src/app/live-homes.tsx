@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSupabase, supabaseConfigured } from "../lib/supabase-browser";
 import { contactNumber, filterHomes } from "../lib/student-homes";
+import ListingActions from "./listing-actions";
 import PropertyPhotos, { signedPhotoURLs, type PhotoRow } from "./property-photos";
 
 type Home = {
@@ -29,6 +30,8 @@ export default function LiveHomes({ savedOnly = false }: { savedOnly?: boolean }
   const [sort, setSort] = useState("recent");
   const [noDeposit, setNoDeposit] = useState(false);
   const [bills, setBills] = useState(false);
+  const [moveIn,setMoveIn]=useState("");
+  const [noFee,setNoFee]=useState(false);
   const [viewPhotos, setViewPhotos] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ userId: string; error: boolean; message: string } | null>(null);
@@ -112,8 +115,8 @@ export default function LiveHomes({ savedOnly = false }: { savedOnly?: boolean }
       setNotice({ userId, error: true, message: "Could not update your shortlist. Refresh and try again." });
     } finally { setBusy(false); }
   }
-  function reset() { setCity(""); setMax(""); setType(""); setSort("recent"); setNoDeposit(false); setBills(false); }
-  const filtered = filterHomes(current?.homes ?? [], { city, type, max, sort, noDeposit, bills });
+  function reset() { setCity(""); setMax(""); setType(""); setSort("recent"); setNoDeposit(false); setBills(false); setMoveIn(""); setNoFee(false); }
+  const filtered = filterHomes(current?.homes ?? [], { city, type, max, sort, noDeposit, bills, moveIn, noFee });
 
   if (!supabaseConfigured) return <section id="homes" className="bg-white px-5 py-12"><div className="mx-auto max-w-7xl"><h2 className="text-3xl font-bold text-navy">{savedOnly ? "Saved homes" : "Available homes"}</h2><p className="mt-2 text-slate-600">Connect the database to use live listings and saved homes.</p></div></section>;
   return <section id="homes" className="bg-white px-5 py-14 sm:px-8"><div className="mx-auto max-w-7xl">
@@ -132,7 +135,7 @@ export default function LiveHomes({ savedOnly = false }: { savedOnly?: boolean }
             <label className="field-label">Max monthly rent (€)<input type="number" min={0} value={max} placeholder="Any budget" onChange={e => setMax(e.target.value)}/></label>
             <label className="field-label">Sort by<select value={sort} onChange={e => setSort(e.target.value)}><option value="recent">Most recent</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-5 text-sm text-navy"><label className="flex gap-2 items-center"><input type="checkbox" checked={noDeposit} onChange={e => setNoDeposit(e.target.checked)}/>No deposit</label><label className="flex gap-2 items-center"><input type="checkbox" checked={bills} onChange={e => setBills(e.target.checked)}/>Bills included</label><button className="font-bold underline" onClick={reset}>Reset filters</button></div>
+          <div className="mt-4 flex flex-wrap items-end gap-5 text-sm text-navy"><label className="field-label">Available by (known date)<input type="date" value={moveIn} onChange={e=>setMoveIn(e.target.value)}/></label><label className="flex gap-2 items-center"><input type="checkbox" checked={noFee} onChange={e=>setNoFee(e.target.checked)}/>No agency fee</label><label className="flex gap-2 items-center"><input type="checkbox" checked={noDeposit} onChange={e => setNoDeposit(e.target.checked)}/>No deposit</label><label className="flex gap-2 items-center"><input type="checkbox" checked={bills} onChange={e => setBills(e.target.checked)}/>Bills included</label><button className="font-bold underline" onClick={reset}>Reset filters</button></div>
         </div>
         <p aria-live="polite" className="mt-5 text-sm text-slate-600">{filtered.length} matching homes{!savedOnly && current.homes.length === 100 ? " (latest 100 listings)" : ""}</p>
         {filtered.length === 0 && <div className="mt-4 rounded-2xl bg-background p-8 text-center text-slate-600">No matching homes. <button onClick={reset} className="font-bold text-navy underline">Reset filters</button></div>}
@@ -158,6 +161,7 @@ export default function LiveHomes({ savedOnly = false }: { savedOnly?: boolean }
               <button type="button" className="mt-3 text-sm font-semibold text-navy underline" aria-expanded={viewPhotos === h.id} onClick={() => setViewPhotos(viewPhotos === h.id ? null : h.id)}>{viewPhotos === h.id ? "Hide photos" : "View property photos"}</button>
               {viewPhotos === h.id && <div className="mt-3"><PropertyPhotos key={h.id} propertyId={h.id}/></div>}
               {h.agents && <div className="mt-4 border-t border-slate-200 pt-4"><p className="text-sm font-semibold text-navy">{h.agents.business_name}</p>{phone ? <div className="mt-3 flex flex-wrap gap-2"><a className="primary-button text-sm" href={"tel:" + phone}>Call agent</a><a className={button} href={"https://wa.me/" + phone.slice(1) + "?text=" + encodeURIComponent("Hello, I found your listing on Stay Connect: " + h.title + ". Is it still available?")} target="_blank" rel="noopener noreferrer">WhatsApp</a></div> : <p className="mt-2 text-sm text-slate-600">Contact number needs confirmation.</p>}</div>}
+              {session.userId ? <ListingActions key={session.userId+":"+h.id} propertyId={h.id} userId={session.userId} phone={phone} title={h.title}/> : <Link className="mt-3 block text-xs font-semibold text-navy underline" href="/#account">Sign in to record an enquiry or report this listing</Link>}
             </div>
           </article>;
         })}</div>

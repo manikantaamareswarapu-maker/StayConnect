@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "StayConnect | Student housing in Paris",
+  robots: { index: false, follow: false },
   description: "A student housing discovery platform for Paris and Île-de-France.",
 };
 

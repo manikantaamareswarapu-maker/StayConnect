@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AccountPanel from "./account-panel";
 import LiveHomes from "./live-homes";
 import PropertyBrowser from "./property-browser";
@@ -25,10 +26,10 @@ export default function Home() {
             <a href="#account">My account</a>
           </nav>
 
-          <a href="#account"
+          <Link href="/account"
             className="rounded-xl bg-navy px-3 py-3 text-xs sm:px-5 sm:text-sm font-semibold text-white hover:opacity-90">
             Sign in / Join
-          </a>
+          </Link>
 
         </div>
       </header>
@@ -96,7 +97,8 @@ export default function Home() {
       <AgentImport />
 
       <footer className="bg-white px-6 py-8 text-center text-sm text-slate-500">
-        © 2026 StayConnect. All rights reserved.
+        <div className="mb-3 flex flex-wrap justify-center gap-5"><Link href="/help" className="font-semibold underline">Safety &amp; pilot information</Link><Link href="/account" className="font-semibold underline">My account</Link><Link href="/student" className="font-semibold underline">Student dashboard</Link></div>
+        © 2026 Stay Connect. Pilot build.
       </footer>
 
     </main>
