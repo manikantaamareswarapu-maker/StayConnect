@@ -149,6 +149,7 @@ export default function AccountPanel() {
           </form>
         </>:<>
           <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="font-bold text-navy">Signed in</p><p className="text-sm text-slate-600 break-all">{user.email}</p></div><button className="rounded-xl border border-slate-300 px-4 py-2 font-semibold text-navy" onClick={signOut}>Sign out</button></div>
+          <Link href="/student" className="primary-button mt-4 mr-3 inline-block">Open student dashboard</Link>
           {account?.admin&&<Link href="/admin" className="primary-button mt-4 inline-block">Open admin dashboard</Link>}
           <form onSubmit={saveProfile} className="mt-5 space-y-3"><label className="field-label">Display name<input value={name} required maxLength={120} onChange={e=>setName(e.target.value)}/></label><button disabled={busy} className="rounded-xl bg-navy px-4 py-2 font-semibold text-white">Save profile</button></form>
           {account&&<div className="mt-6 border-t border-slate-200 pt-5">

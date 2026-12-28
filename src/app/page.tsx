@@ -21,6 +21,7 @@ export default function Home() {
             <a href="#homes">Find a Home</a>
             <a href="#how-it-works">How It Works</a>
             <a href="#agents">For Agents</a>
+            <a href="/student">Saved homes</a>
             <a href="#account">My account</a>
           </nav>
 
