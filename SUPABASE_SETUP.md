@@ -9,6 +9,6 @@ Do not put the database password, secret key, service-role key or .env.local in 
 
 The project already has the core schema migration applied. Do not apply it a second time to the same database.
 
-Email/password accounts and the agent application flow use Supabase Auth. Confirm redirect URLs for localhost and production before deploying. Supabase's default email delivery is limited to authorized project-team addresses; configure custom SMTP before inviting public test users. A verified agent can save an imported listing as a private draft. Admin verification and listing moderation UI, photo storage policies, persistent favorites, and end-to-end account testing are future work.
+Email/password accounts and the agent application flow use Supabase Auth. Confirm redirect URLs for localhost and production before deploying. Supabase's default email delivery is limited to authorized project-team addresses; configure custom SMTP before inviting public test users. During the pilot, an agent can submit an application without a SIRET; if entered, it must be 14 digits. Professional authorization is still required and must be reviewed before listing. A verified agent can save an imported listing as a private draft. Admin verification and listing moderation UI, photo storage policies, persistent favorites, and end-to-end account testing are future work.
 
 The sample property section is explicitly fictional and is independent of the database.

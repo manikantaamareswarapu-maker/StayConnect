@@ -155,7 +155,7 @@ export default function AccountPanel() {
               <p className="text-sm text-slate-600">Only authorized rental professionals may publish listings. Do not upload personal identity documents here.</p>
               <label className="field-label">Business name<input required maxLength={180} value={business} onChange={e=>setBusiness(e.target.value)}/></label>
               <label className="field-label">Business phone<input required type="tel" minLength={6} maxLength={32} value={phone} onChange={e=>setPhone(e.target.value)}/></label>
-              <label className="field-label">SIRET (14 digits)<input inputMode="numeric" pattern="[0-9]{14}" maxLength={14} value={siret} onChange={e=>setSiret(e.target.value)}/></label>
+              <label className="field-label">SIRET (optional)<input inputMode="numeric" pattern="[0-9]{14}" maxLength={14} placeholder="14 digits, if available" aria-describedby="siret-help" value={siret} onChange={e=>setSiret(e.target.value)}/><span id="siret-help" className="mt-1 block text-xs font-normal text-slate-600">You can leave this blank during the pilot. Professional authorization must still be reviewed before listing homes.</span></label>
               <label className="field-label">Professional authorization reference<input required maxLength={250} value={authorization} onChange={e=>setAuthorization(e.target.value)}/></label>
               <button disabled={busy} className="primary-button w-full disabled:opacity-50">Submit verification request</button>
             </form>}
