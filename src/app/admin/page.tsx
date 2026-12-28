@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PropertyPhotos, { signedPhotoURLs } from "../property-photos";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { getSupabase, supabaseConfigured } from "../../lib/supabase-browser";
@@ -104,6 +105,12 @@ export default function AdminPage(){
     const client=getSupabase();if(!client)return;
     setBusy(true);setNotice("");setError("");
     try{
+      if(next==="published"){
+        const photos=await client.from("property_photos").select("storage_path").eq("property_id",property.id).order("display_order").limit(8);
+        if(photos.error)throw photos.error;
+        const urls=await signedPhotoURLs((photos.data??[]).map(p=>p.storage_path));
+        if(!urls.size)throw new Error("At least one actual accommodation photo must be available before publishing.");
+      }
       const result=await client.from("properties").update({status:next}).eq("id",property.id).eq("status",property.status).select("id").single();
       if(result.error)throw result.error;
       setNotice("Listing status updated to "+label(next)+".");setRevision(v=>v+1);
@@ -156,6 +163,7 @@ export default function AdminPage(){
               {expanded===p.id&&<div className="mt-4 rounded-xl bg-background p-4 text-sm">
                 <p className="whitespace-pre-wrap break-words">{p.description||"No description provided."}</p>
                 <dl className="mt-4 grid gap-2 sm:grid-cols-2"><div><dt className="text-slate-500">Private address</dt><dd>{data.addresses.find(a=>a.property_id===p.id)?.exact_address??"Not provided"}</dd></div><div><dt className="text-slate-500">Availability</dt><dd>{p.availability_date??p.availability_note??"Not provided"}</dd></div><div><dt className="text-slate-500">Agency fee</dt><dd>{money(p.agency_fee)}</dd></div><div><dt className="text-slate-500">Security deposit</dt><dd>{money(p.security_deposit)}</dd></div></dl>
+                <div className="mt-4"><PropertyPhotos key={p.id} propertyId={p.id}/></div>
                 {p.occupancy_review_required&&<p className="mt-3 font-semibold text-amber-800">Occupancy restriction requires review; publication is blocked.</p>}
                 {p.status==="pending"&&!canPublish&&<p className="mt-3 text-amber-800">Publication requires a verified agent, explicit fees and deposit, and no unresolved occupancy flag.</p>}
                 <div className="mt-4 flex flex-wrap gap-2">{p.status==="pending"&&<><button className={primary} disabled={busy||!canPublish} onClick={()=>moderateProperty(p,"published")}>Approve &amp; publish</button><button className={button} disabled={busy} onClick={()=>moderateProperty(p,"needs_changes")}>Request changes</button></>}{p.status==="published"&&<button className={button} disabled={busy} onClick={()=>moderateProperty(p,"rented")}>Mark rented</button>}{!["withdrawn","rented"].includes(p.status)&&<button className={button} disabled={busy} onClick={()=>moderateProperty(p,"withdrawn")}>Withdraw listing</button>}</div>

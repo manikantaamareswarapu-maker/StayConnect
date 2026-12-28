@@ -119,21 +119,6 @@ export default function AccountPanel() {
     } finally {setBusy(false);setReload(n=>n+1);}
   }
 
-  async function submitPropertyForReview(property: PropertySummary) {
-    const supabase = getSupabase();
-    if (!supabase || !user || busy || property.status !== "draft") return;
-    if (!window.confirm("Submit this draft for admin review? It will remain private until approved.")) return;
-    setBusy(true); setMessage(""); setErrorMessage("");
-    try {
-      const { error } = await supabase.from("properties").update({status:"pending"}).eq("id",property.id).eq("agent_id",user.id).eq("status","draft").select("id").single();
-      if (error) throw error;
-      setMessage("Listing submitted for review. It is not published.");
-      setReload(n=>n+1);
-    } catch (error) {
-      setErrorMessage((error as {message?:string})?.message ?? "Could not submit listing.");
-    } finally { setBusy(false); }
-  }
-
   async function signOut() {
     const supabase=getSupabase();
     if(!supabase) return;
@@ -177,7 +162,7 @@ export default function AccountPanel() {
               <label className="field-label">Professional authorization reference<input required maxLength={250} value={authorization} onChange={e=>setAuthorization(e.target.value)}/></label>
               <button disabled={busy} className="primary-button w-full disabled:opacity-50">Submit verification request</button>
             </form>}
-            {account.agent?.verification_status==="verified"&&<><a href="#agents" className="primary-button mt-4">Import a property</a><button type="button" onClick={()=>setReload(n=>n+1)} className="ml-3 text-sm font-bold text-navy underline">Refresh listings</button><ul className="mt-4 space-y-2">{account.properties.map(p=><li key={p.id} className="rounded-lg bg-white p-3 text-sm"><strong>{p.title}</strong> · {p.status}{p.status==="draft"&&<button type="button" disabled={busy} onClick={()=>submitPropertyForReview(p)} className="mt-2 block rounded-lg border border-slate-300 px-3 py-2 font-semibold text-navy">Submit for review</button>}</li>)}</ul></>}
+            {account.agent?.verification_status==="verified"&&<><Link href="/agent" className="primary-button mt-4 inline-block">Open agent dashboard</Link><a href="#agents" className="ml-3 text-sm font-bold text-navy underline">Import a property</a><button type="button" onClick={()=>setReload(n=>n+1)} className="ml-3 text-sm font-bold text-navy underline">Refresh listings</button><ul className="mt-4 space-y-2">{account.properties.map(p=><li key={p.id} className="rounded-lg bg-white p-3 text-sm"><strong>{p.title}</strong> · {p.status}</li>)}</ul></>}
           </div>}
         </>}
         {message&&<p role="status" className="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-900">{message}</p>}

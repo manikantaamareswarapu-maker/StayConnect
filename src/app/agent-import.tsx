@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { getSupabase, supabaseConfigured } from "../lib/supabase-browser";
 import { parseWhatsAppListing, type ListingDraft } from "../lib/whatsapp-listing";
@@ -43,7 +44,7 @@ export default function AgentImport() {
         if(error){setSaveMessage("The property draft was saved, but its private address was not. Retry to save the address. "+error.message);return;}
         setAddressSaved(true);
       }
-      setSaveMessage("Draft saved in StayConnect. It is not published. Review it in your agent account.");
+      setSaveMessage("Draft saved in StayConnect. It is not published. Open the agent dashboard to complete the listing, add photos and submit for review.");
     } catch {setSaveMessage("Could not save your draft. Check your connection and try again.");}
     finally{setSaving(false);}
   }
@@ -94,7 +95,7 @@ export default function AgentImport() {
           </fieldset>
           <div className="mt-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-900"><strong>Review notes from import</strong><ul className="mt-2 list-disc space-y-1 pl-5">{draft.warnings.map(w=><li key={w}>{w}</li>)}</ul></div>
           {supabaseConfigured&&<button className="primary-button mt-5 w-full disabled:opacity-50" disabled={saving||!!savedId&&(!draft.address||addressSaved)} onClick={saveDraft}>{saving?"Saving…":savedId?"Finish saving private address":"Save draft to StayConnect"}</button>}
-          {saveMessage&&<p role="status" className="mt-3 rounded-xl bg-slate-100 p-3 text-sm text-navy">{saveMessage}</p>}
+          {saveMessage&&<p role="status" className="mt-3 rounded-xl bg-slate-100 p-3 text-sm text-navy">{saveMessage}</p>}{savedId&&<Link href="/agent" className="mt-3 block rounded-xl border border-slate-300 px-4 py-3 text-center font-bold text-navy">Open agent dashboard</Link>}
           <button className="mt-5 w-full rounded-xl bg-navy px-5 py-3 font-bold text-white" onClick={download}>Download draft (JSON)</button>
           {downloaded&&<p role="status" className="mt-2 text-center text-sm text-[#466b58]">Draft export requested. No listing was published.</p>}
         </div>}
