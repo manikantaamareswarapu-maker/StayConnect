@@ -14,6 +14,11 @@ test("agent and admin notifications route correctly",()=>{
   assert.equal(notificationDestination("admin","report_new"),"/admin#enquiries");
 });
 test("all notification titles are present and matching lease outcomes are qualified",()=>{
-  assert.equal(Object.keys(notificationTitles).length,19);
+  assert.equal(Object.keys(notificationTitles).length,20);
   assert.match(notificationDescription("lease_reported"),/self-reported/);
+});
+
+test("new home alerts open public available homes",()=>{
+  assert.equal(notificationDestination("student","new_home"),"/#homes");
+  assert.match(notificationDescription("new_home"),/approved/);
 });

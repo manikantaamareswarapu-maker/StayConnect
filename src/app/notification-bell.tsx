@@ -4,13 +4,13 @@ import Link from "next/link";
 import {getSupabase} from "../lib/supabase-browser";
 
 export function useNotificationSession(){
-  const [session,setSession]=useState<{ready:boolean;id:string|null}>({ready:false,id:null});
+  const [session,setSession]=useState<{ready:boolean;id:string|null;studentDefault:boolean}>({ready:false,id:null,studentDefault:false});
   useEffect(()=>{
     const client=getSupabase();
     if(!client)return;
     let active=true;
     const {data:{subscription}}=client.auth.onAuthStateChange((_event,current)=>{
-      if(active)setSession({ready:true,id:current?.user.id??null});
+      if(active)setSession({ready:true,id:current?.user.id??null,studentDefault:current?.user.user_metadata?.account_intent==="student"});
     });
     return()=>{active=false;subscription.unsubscribe();};
   },[]);
