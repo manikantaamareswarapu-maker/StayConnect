@@ -33,3 +33,14 @@ test("new project secret authentication",async()=>{
   const result=await testEmail(new Request("https://test.example",{method:"POST",headers:{apikey:"sb_secret_example_not_real_12345"}}),secrets,async()=>Response.json({id:"test"}));
   assert.equal(result.status,200);
 });
+test("dedicated test token works but wrong or malformed tokens do not",async()=>{
+  const dedicated=new Map(env);const token="a".repeat(64);dedicated.set("STAYCONNECT_EMAIL_TEST_TOKEN",token);
+  const request=value=>new Request("https://test.example",{method:"POST",headers:{"x-test-token":value}});
+  const allowed=await testEmail(request(token),dedicated,async()=>Response.json({id:"test"}));
+  assert.equal(allowed.status,200);
+  const denied=await testEmail(request("b".repeat(64)),dedicated,()=>{throw new Error("must not call")});
+  assert.equal(denied.status,401);
+  dedicated.set("STAYCONNECT_EMAIL_TEST_TOKEN","weak");
+  const weak=await testEmail(request("weak"),dedicated,()=>{throw new Error("must not call")});
+  assert.equal(weak.status,401);
+});

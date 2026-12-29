@@ -10,13 +10,15 @@ async function equalSecret(candidate,expected){
 }
 export async function testEmail(request,env,fetcher=fetch,now=new Date()){
   if(request.method!=="POST")return response({error:"Method not allowed"},405);
-  // Only a project service credential can invoke this one-recipient test.
+  // A project service credential or a dedicated 256-bit test-only token can invoke this one-recipient test.
   // Never authorize via an unverified JWT claim or a publishable key.
   let defaultSecret;
   try { defaultSecret=JSON.parse(env.get("SUPABASE_SECRET_KEYS")??"{}").default; } catch { /* legacy service key still works */ }
   const apiKey=request.headers.get("apikey");
   const bearer=request.headers.get("Authorization")?.replace(/^Bearer /i,"");
-  const authorized=await equalSecret(bearer,env.get("SUPABASE_SERVICE_ROLE_KEY")) ||
+  const testToken=env.get("STAYCONNECT_EMAIL_TEST_TOKEN");
+  const scopedTokenAllowed=typeof testToken==="string"&&/^[a-f0-9]{64}$/.test(testToken)&&await equalSecret(request.headers.get("x-test-token"),testToken);
+  const authorized=scopedTokenAllowed || await equalSecret(bearer,env.get("SUPABASE_SERVICE_ROLE_KEY")) ||
     (typeof defaultSecret==="string"&&defaultSecret.startsWith("sb_secret_")&&await equalSecret(apiKey,defaultSecret));
   if(!authorized)return response({error:"Unauthorized"},401);
   const resendKey=env.get("RESEND_API_KEY");
