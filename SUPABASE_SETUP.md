@@ -27,3 +27,25 @@ The in-app notifications migration is already applied to the connected database.
 
 ### New-home alerts
 Apply the new-home alerts migration after in-app notifications. Submission queues an admin review alert; only the approved pending-to-published transition sends new-home alerts to confirmed student accounts (or other confirmed accounts that explicitly opt in). The inbox includes a per-account opt-out. Alerts are in-app and refresh every 30 seconds; existing properties are not backfilled. The SQL test `tests/new-home-alerts-rls.sql` exercises real submission, simulated publication and preference isolation in a rolled-back transaction without uploading fictitious photos.
+
+## Optional email alerts (Resend)
+Email alerts are opt-in per signed-in account on `/notifications`. They are queued from the existing trusted notification events: admin review, publication/agent status, new homes, enquiries and safety activity. Only verified account email addresses are used. No listing contact details, private addresses or user-supplied messages are included.
+The migration creates a service-only outbox and an atomic claim function. The Edge Function `send-notification-emails` is inactive unless explicitly configured. In-app alerts remain independent. SMS is not implemented.
+
+### Activation checklist (project owner)
+1. Create a Resend account and verify a sender domain you own (DNS records supplied by Resend). Use a sending-only API key and, for the pilot, stay on the free plan. Verify Supabase Auth email confirmation is on and review existing pilot accounts before activation.
+2. Publish the application at an HTTPS origin that users can actually access. Do not use localhost for outgoing links.
+3. In Supabase Edge Functions → Secrets, set these values privately (never in GitHub or browser code):
+   - `RESEND_API_KEY`: your sending API key
+   - `STAYCONNECT_EMAIL_FROM`: e.g. Stay Connect <notifications@your-verified-domain.example>
+   - `STAYCONNECT_APP_ORIGIN`: the deployed site origin, e.g. https://your-site.example (no path)
+   - `STAYCONNECT_EMAIL_WORKER_TOKEN`: a random secret of at least 32 characters, generated locally
+   - `STAYCONNECT_EMAIL_ENABLED`: true only when ready to test
+4. Deploy the worker with gateway JWT verification off because it authenticates every POST using the dedicated secret `x-worker-token`. Its database key is read from the protected Edge Function environment. Do **not** make the worker token public.
+5. For a test, opt in with a verified test account and create a real permitted notification event. Invoke the worker privately with the token and check the inbox and provider status. Provider acceptance is not proof of delivery.
+6. Only after testing, configure Supabase Cron to invoke the worker every five minutes via HTTP POST. Store the same worker token in Supabase Vault; read it at runtime for `x-worker-token`, never hardcode it in a scheduled SQL command. No scheduler is installed automatically. Review the provider free-plan quota and notification volume before increasing cadence.
+7. For emergency pause, set `STAYCONNECT_EMAIL_ENABLED=false` and disable the Cron job. Jobs older than 24 hours are skipped. Uncertain provider sends are marked unknown rather than automatically retried; inspect provider logs before any manual resend. Processed queue records expire after 30 days when the worker runs.
+
+References: https://resend.com/docs/dashboard/domains/introduction ; https://supabase.com/docs/guides/functions/secrets ; https://supabase.com/docs/guides/functions/schedule-functions
+
+Tests: `npm run check` (includes mock provider tests) and `tests/email-notifications-rls.sql` (rollback-only; no emails sent).
