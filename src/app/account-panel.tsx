@@ -167,6 +167,7 @@ export default function AccountPanel() {
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-navy"><Link href="/reset-password" className="underline">Forgot password?</Link><button type="button" disabled={busy} onClick={()=>void resendConfirmation()} className="underline disabled:opacity-50">Resend confirmation email</button></div>
         </>:<>
           <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="font-bold text-navy">Signed in</p><p className="text-sm text-slate-600 break-all">{user.email}</p></div><button className="rounded-xl border border-slate-300 px-4 py-2 font-semibold text-navy" onClick={signOut}>Sign out</button></div>
+          <Link href="/notifications" className="mt-3 block text-sm font-semibold text-navy underline">Notifications</Link>
           <Link href="/reset-password" className="mt-3 block text-sm font-semibold text-navy underline">Change password</Link>
           <Link href="/student" className="primary-button mt-4 mr-3 inline-block">Open student dashboard</Link>
           {currentAccount?.admin&&<Link href="/admin" className="primary-button mt-4 inline-block">Open admin dashboard</Link>}

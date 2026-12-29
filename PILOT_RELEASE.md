@@ -26,6 +26,7 @@ If /student returns 404, run `ls src/app/student/page.tsx` and `git log -1 --one
 - Record an enquiry and share its reference directly with the agent. Record an independent result on each account. Only agreement on a signed lease is shown as a matching report; it is not proof of a lease.
 - File a structured listing report; verify only the reporter and administrator can see it. Resolve or dismiss the report in the admin dashboard after investigation. Separately withdraw unsafe listings.
 - Mark a legitimately rented property rented or withdraw it. Verify the public listing disappears, refreshed signed photo access is denied and the student's shortlist hides it.
+- Verify the bell and notification inbox from separate student, agent and admin accounts; mark notifications read and confirm privacy across accounts.
 - Recheck account switching, mobile/desktop screen widths, keyboard navigation, error handling and browser reload.
 - Remove any test records and suspend any test-only agent before inviting external users. Do not publish AI-generated or unrelated photos as actual listings.
 

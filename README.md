@@ -25,6 +25,7 @@ Open http://localhost:3000. Existing users should retain their current .env.loca
 | /student | Saved approved properties, optional enquiries, rental outcome and report history |
 | /agent | Authorized agent's draft editor, photo upload, moderation submission and enquiry outcome |
 | /admin | Restricted professional authorization and property moderation, enquiry review, listing reports |
+| /notifications | Private student, agent and administrator inbox with read/unread status |
 | /help | Safety and pilot information |
 
 ## Verification
