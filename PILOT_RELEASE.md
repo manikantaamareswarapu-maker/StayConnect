@@ -16,6 +16,10 @@ npm run dev
 
 If /student returns 404, run `ls src/app/student/page.tsx` and `git log -1 --oneline` before restarting. No new environment variable or privileged key is needed. Leave .env.local out of Git.
 
+## Local route smoke check
+
+With the local development or production server running, open a second WSL terminal and run `node tests/smoke-local.mjs`. If the server chose another port, pass its local origin (for example `node tests/smoke-local.mjs http://localhost:3001`). All eight routes should pass. The check is anonymous and read-only; it does not verify signed-in access, browser interactions or database policies. Run the separate authenticated workflow below before release.
+
 ## Test workflow (two separate test accounts and a real authorized listing, or isolated test project with labelled fixtures)
 
 - Sign in as a student. Verify email confirmation, resend, recovery and logout. Verify an anonymous browser cannot read private records.
