@@ -8,6 +8,25 @@ async function equalSecret(candidate,expected){
   for(let i=0;i<left.length;i++)difference|=left[i]^right[i];
   return difference===0;
 }
+async function signedInAdmin(bearer,env,fetcher){
+  if(typeof bearer!=="string"||!bearer.startsWith("eyJ"))return false;
+  const url=env.get("SUPABASE_URL");
+  let key;
+  try { key=JSON.parse(env.get("SUPABASE_PUBLISHABLE_KEYS")??"{}").default; } catch { /* use legacy anon key */ }
+  key??=env.get("SUPABASE_ANON_KEY");
+  if(!url||!key)return false;
+  try{
+    const headers={apikey:key,Authorization:"Bearer "+bearer};
+    const identity=await fetcher(url+"/auth/v1/user",{headers,signal:AbortSignal.timeout(5000)});
+    if(!identity.ok)return false;
+    const user=await identity.json();
+    if(!user?.id||!user.email_confirmed_at)return false;
+    const membership=await fetcher(url+"/rest/v1/admin_memberships?select=user_id&user_id=eq."+encodeURIComponent(user.id),{headers,signal:AbortSignal.timeout(5000)});
+    if(!membership.ok)return false;
+    const rows=await membership.json();
+    return Array.isArray(rows)&&rows.some(row=>row.user_id===user.id);
+  }catch{return false;}
+}
 export async function testEmail(request,env,fetcher=fetch,now=new Date()){
   if(request.method!=="POST")return response({error:"Method not allowed"},405);
   // A project service credential or a dedicated 256-bit test-only token can invoke this one-recipient test.
@@ -20,7 +39,7 @@ export async function testEmail(request,env,fetcher=fetch,now=new Date()){
   const scopedTokenAllowed=typeof testToken==="string"&&/^[a-f0-9]{64}$/.test(testToken)&&await equalSecret(request.headers.get("x-test-token"),testToken);
   const authorized=scopedTokenAllowed || await equalSecret(bearer,env.get("SUPABASE_SERVICE_ROLE_KEY")) ||
     (typeof defaultSecret==="string"&&defaultSecret.startsWith("sb_secret_")&&await equalSecret(apiKey,defaultSecret));
-  if(!authorized)return response({error:"Unauthorized"},401);
+  if(!authorized&&!await signedInAdmin(bearer,env,fetcher))return response({error:"Unauthorized. Sign in as a verified administrator."},401);
   const resendKey=env.get("RESEND_API_KEY");
   const recipient=env.get("STAYCONNECT_TEST_EMAIL")?.trim();
   if(!resendKey||!recipient||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)){

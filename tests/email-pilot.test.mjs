@@ -44,3 +44,23 @@ test("dedicated test token works but wrong or malformed tokens do not",async()=>
   const weak=await testEmail(request("weak"),dedicated,()=>{throw new Error("must not call")});
   assert.equal(weak.status,401);
 });
+
+test("validated administrator session can send, unprivileged user cannot",async()=>{
+  const config=new Map(env);config.set("SUPABASE_URL","https://project.example");config.set("SUPABASE_ANON_KEY","public");
+  const req=()=>new Request("https://test.example",{method:"POST",headers:{Authorization:"Bearer eyJ.example.user"}});
+  const mock=admin=>async(url)=>{
+    if(url.endsWith("/auth/v1/user"))return Response.json({id:"verified-admin",email_confirmed_at:"2026-12-29"});
+    if(url.includes("/rest/v1/admin_memberships"))return Response.json(admin?[{user_id:"verified-admin"}]:[]);
+    if(url==="https://api.resend.com/emails"&&admin)return Response.json({id:"test"});
+    throw new Error("unexpected send");
+  };
+  assert.equal((await testEmail(req(),config,mock(true))).status,200);
+  assert.equal((await testEmail(req(),config,mock(false))).status,401);
+});
+test("invalid user JWT cannot send",async()=>{
+  const config=new Map(env);config.set("SUPABASE_URL","https://project.example");config.set("SUPABASE_ANON_KEY","public");
+  const req=new Request("https://test.example",{method:"POST",headers:{Authorization:"Bearer eyJ.invalid"}});
+  let calls=0;
+  const result=await testEmail(req,config,async()=>{calls++;return new Response(null,{status:401});});
+  assert.equal(result.status,401);assert.equal(calls,1);
+});

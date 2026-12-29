@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import EnquiryPanel from "../enquiry-panel";
+import EmailPilot from "./email-pilot";
 import PropertyPhotos, { signedPhotoURLs } from "../property-photos";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
@@ -137,6 +138,7 @@ export default function AdminPage(){
       <h1 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">Admin dashboard</h1>
       {!supabaseConfigured?<p className="mt-5 rounded-xl bg-white p-5">Database connection is not configured.</p>:!ready?<p className="mt-5" role="status">Checking your session…</p>:!user?<div className="mt-5 rounded-2xl border border-slate-200 bg-white p-6"><p>Sign in using an authorized administrator account.</p><Link className={primary+" mt-4 inline-block"} href="/#account">Sign in</Link></div>:!current?<p className="mt-5" role="status">Checking administrator access…</p>:!current.allowed?<div className="mt-5 rounded-2xl border border-slate-200 bg-white p-6"><p role="alert">{current.error??"Access denied. This area is restricted to administrators."}</p><Link className={button+" mt-4 inline-block"} href="/">Return to Stay Connect</Link></div>:current.error?<div className="mt-5 rounded-2xl border border-slate-200 bg-white p-6"><p role="alert">Dashboard could not load: {current.error}</p><button className={button+" mt-4"} onClick={()=>setRevision(v=>v+1)}>Retry</button></div>:data&&<>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-slate-600">Signed in as an authorized administrator. Review each application before approval.</p><button disabled={busy} className={button} onClick={()=>{setRevision(v=>v+1);setNotice("");setError("");}}>Refresh dashboard</button></div>
+        <EmailPilot key={user.id}/>
         <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4">
           {[["Saved profiles",data.profiles.length],["Pending agents",data.agents.filter(a=>a.verification_status==="pending").length],["Listings awaiting review",data.properties.filter(p=>p.status==="pending").length],["Published listings",data.properties.filter(p=>p.status==="published"&&data.agents.some(a=>a.user_id===p.agent_id&&a.verification_status==="verified")).length]].map(([title,count])=><div key={title} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-xs font-semibold text-slate-600">{title}</p><p className="mt-2 text-3xl font-extrabold text-navy">{count}</p></div>)}
         </div>

@@ -8,3 +8,6 @@ Unit test: `node --test tests/email-pilot.test.mjs`. No real email is sent in un
 
 ### If the dashboard returns 401
 Generate a dedicated test-only token in WSL using `openssl rand -hex 32`. Save it to Supabase Edge Function Secrets as `STAYCONNECT_EMAIL_TEST_TOKEN`. In the test panel add header `x-test-token` with the same value. This token is limited to the configured test recipient and does not grant database or production delivery access. Do not share it. Remove the token and test recipient from Secrets when finished.
+
+### Recommended: use the administrator dashboard
+Run the latest application locally on http://localhost:3000, sign in with a verified administrator account, open /admin and click Send test email. The function verifies the user session with Supabase Auth and checks the user's own administrator membership using RLS. No manually copied token is required. The server still sends only to STAYCONNECT_TEST_EMAIL. Keep automatic delivery disabled for the domain-free pilot.
