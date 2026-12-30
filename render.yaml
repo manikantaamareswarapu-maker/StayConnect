@@ -1,0 +1,14 @@
+# Public, database-disconnected UI preview only. Not a production deployment.
+services:
+  - type: web
+    name: stayconnect-preview
+    runtime: node
+    branch: feature/mvp-ui
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY= npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "26.15.1"
