@@ -162,6 +162,7 @@ export default function AccountPanel() {
             <label className="field-label">Email<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></label>
             <label className="field-label">Password<input required type="password" minLength={mode==="signup"?12:1} autoComplete={mode==="signup"?"new-password":"current-password"} value={password} onChange={e=>setPassword(e.target.value)}/></label>
             {mode==="signup"&&<p className="text-xs text-slate-600">Choose a unique password with at least 12 characters.</p>}
+            {mode==="signup" && <p className="text-sm leading-6 text-slate-600">Before creating an account, read our <Link className="font-semibold text-navy underline" href="/legal">pilot terms and privacy information</Link>. Public onboarding is not yet open.</p>}
             <button className="primary-button w-full disabled:opacity-50" disabled={busy}>{busy?"Please wait…":mode==="signup"?"Create account":"Sign in"}</button>
           </form>
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-navy"><Link href="/reset-password" className="underline">Forgot password?</Link><button type="button" disabled={busy} onClick={()=>void resendConfirmation()} className="underline disabled:opacity-50">Resend confirmation email</button></div>
