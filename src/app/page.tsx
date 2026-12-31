@@ -32,9 +32,15 @@ export default function Home() {
           </Link>
 
         </div>
+        <nav aria-label="Mobile navigation" className="flex items-center gap-2 overflow-x-auto border-t border-slate-100 px-4 py-2 text-sm font-medium text-navy md:hidden">
+          <a className="shrink-0 rounded-lg px-3 py-2 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2" href="#homes">Find a home</a>
+          <a className="shrink-0 rounded-lg px-3 py-2 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2" href="#how-it-works">How it works</a>
+          <a className="shrink-0 rounded-lg px-3 py-2 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2" href="#agents">For agents</a>
+          <Link className="shrink-0 rounded-lg px-3 py-2 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2" href="/student">Saved homes</Link>
+        </nav>
       </header>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 sm:py-20 lg:grid-cols-2">
 
         <div>
           <p className="mb-5 text-sm font-semibold tracking-widest text-navy">
@@ -97,8 +103,8 @@ export default function Home() {
       <AgentImport />
 
       <footer className="bg-white px-6 py-8 text-center text-sm text-slate-500">
-        <div className="mb-3 flex flex-wrap justify-center gap-5"><Link href="/help" className="font-semibold underline">Safety &amp; pilot information</Link><Link href="/account" className="font-semibold underline">My account</Link><Link href="/student" className="font-semibold underline">Student dashboard</Link></div>
-        © 2026 Stay Connect. Pilot build.
+        <div className="mb-3 flex flex-wrap justify-center gap-5"><Link href="/help" className="font-semibold underline">Safety &amp; pilot information</Link><Link href="/account" className="font-semibold underline">My account</Link><Link href="/student" className="font-semibold underline">Student dashboard</Link><a href="mailto:support@stayconnecthousing.fr" className="font-semibold underline">Contact support</a></div>
+        © {new Date().getFullYear()} Stay Connect. Pilot build.
       </footer>
 
     </main>
