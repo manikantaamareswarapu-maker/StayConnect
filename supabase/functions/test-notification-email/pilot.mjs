@@ -42,6 +42,8 @@ export async function testEmail(request,env,fetcher=fetch,now=new Date()){
   if(!authorized&&!await signedInAdmin(bearer,env,fetcher))return response({error:"Unauthorized. Sign in as a verified administrator."},401);
   const resendKey=env.get("RESEND_API_KEY");
   const recipient=env.get("STAYCONNECT_TEST_EMAIL")?.trim();
+  const configuredSender=env.get("STAYCONNECT_EMAIL_FROM")?.trim();
+  const sender=configuredSender||"Stay Connect <onboarding@resend.dev>";
   if(!resendKey||!recipient||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)){
     return response({error:"Configure RESEND_API_KEY and STAYCONNECT_TEST_EMAIL in Supabase Secrets"},503);
   }
@@ -50,16 +52,16 @@ export async function testEmail(request,env,fetcher=fetch,now=new Date()){
   try{
     const result=await fetcher("https://api.resend.com/emails",{
       method:"POST",
-      headers:{Authorization:"Bearer "+resendKey,"Content-Type":"application/json","Idempotency-Key":"stayconnect-email-pilot/"+day},
+      headers:{Authorization:"Bearer "+resendKey,"Content-Type":"application/json","Idempotency-Key":(configuredSender?"stayconnect-branded-email-test/":"stayconnect-email-pilot/")+day},
       body:JSON.stringify({
-        from:"Stay Connect <onboarding@resend.dev>",
+        from:sender,
         to:[recipient],
         subject:"Stay Connect — Email test",
         text:"This is a manual test of Stay Connect's email service. No real property listing, student notification or approval was generated. If you received this, the test email reached your inbox."
       }),signal:AbortSignal.timeout(8000)
     });
     if(!result.ok){
-      const error=result.status===403?"Resend rejected the test sender or recipient. Use the same email address you registered with Resend.":result.status===401?"Resend API key rejected. Verify the saved key.":"Resend rejected the test; check your Resend dashboard logs.";
+      const error=result.status===403?(configuredSender?"Resend rejected the test sender or recipient. Check the verified sender domain and API key permissions.":"Resend rejected the test sender or recipient. Use the same email address you registered with Resend."):result.status===401?"Resend API key rejected. Verify the saved key.":"Resend rejected the test; check your Resend dashboard logs.";
       return response({status:"rejected",provider_status:result.status,error},502);
     }
     const data=await result.json();
