@@ -104,7 +104,7 @@ export default function Home() {
 
       <footer className="bg-white px-6 py-8 text-center text-sm text-slate-500">
         <div className="mb-3 flex flex-wrap justify-center gap-5"><Link href="/help" className="font-semibold underline">Safety &amp; pilot information</Link><Link href="/account" className="font-semibold underline">My account</Link><Link href="/student" className="font-semibold underline">Student dashboard</Link><a href="mailto:support@stayconnecthousing.fr" className="font-semibold underline">Contact support</a></div>
-        © {new Date().getFullYear()} Stay Connect. Pilot build.
+        © 2027 Stay Connect. Pilot build.
       </footer>
 
     </main>
