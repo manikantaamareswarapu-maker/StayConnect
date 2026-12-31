@@ -37,6 +37,12 @@ button {
 }
 
 section[id] { scroll-margin-top: 85px; }
+@media (max-width: 767px) {
+  section[id] { scroll-margin-top: 145px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 .field-label { display: block; font-size: .875rem; font-weight: 650; color: var(--navy); }
 .field-label select, .field-label input:not([type="range"]), .field-label textarea { display: block; width: 100%; margin-top: .5rem; border: 1px solid #d5dee4; border-radius: .75rem; background: white; padding: .8rem; color: #233344; font-weight: 400; }
 .primary-button { display: inline-block; border-radius: .8rem; background: #e07a5f; padding: .85rem 1.3rem; color: #152a45; font-weight: 750; }
