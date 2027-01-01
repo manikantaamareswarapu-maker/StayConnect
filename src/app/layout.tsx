@@ -14,9 +14,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "StayConnect | Student housing in Paris",
+  title: "Stay Connect | Student housing search demo in France",
+  metadataBase: new URL("https://stayconnecthousing.fr"),
   robots: { index: false, follow: false },
-  description: "A student housing discovery platform for Paris and Île-de-France.",
+  description: "Explore Stay Connect, an independent student project demonstrating housing search in Paris and Île-de-France with fictional listings, filters and saved homes.",
+  openGraph: {
+    title: "Stay Connect | Student housing search demo in France",
+    description: "An independent student project with fictional housing listings in Paris and Île-de-France.",
+    siteName: "Stay Connect",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
