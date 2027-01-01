@@ -1,5 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import PropertyBrowser from "./property-browser";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://stayconnecthousing.fr/" },
+  openGraph: { url: "https://stayconnecthousing.fr/", title: "Stay Connect | Student housing search demo in France", description: "Explore fictional student accommodation in Paris and Île-de-France.", siteName: "Stay Connect", type: "website" },
+};
 
 export default function Home() {
   return (
