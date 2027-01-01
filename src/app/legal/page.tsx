@@ -26,8 +26,17 @@ export default function LegalPage() {
         </section>
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
           <h2 className="text-2xl font-bold text-navy">Legal notice</h2>
-          <p>Service name: Stay Connect. Independent student demonstration. Legal publisher and required hosting identification pending confirmation.</p>
+          <p>Service name: Stay Connect. Independent student demonstration. Publisher identification arrangement pending confirmation.</p>
+          <p>Website hosting: Cloudflare Workers, operated by Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. <a className="underline" href="https://www.cloudflare.com/legal/">Cloudflare legal information</a>.</p>
+          <p>Domain registration and support mailbox: Infomaniak.</p>
           <p>General support: <a href="mailto:support@stayconnecthousing.fr" className="underline">support@stayconnecthousing.fr</a>.</p>
+        </section>
+        <section lang="fr" className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+          <h2 className="text-2xl font-bold text-navy">Mentions légales et confidentialité — version provisoire</h2>
+          <p>Stay Connect est un projet étudiant indépendant et non commercial. Les annonces présentées sont fictives. Aucun logement réel, réservation, création de compte, paiement ou commission n'est proposé dans cette démonstration.</p>
+          <p>Hébergement du site : Cloudflare Workers, Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Nom de domaine et messagerie de support : Infomaniak.</p>
+          <p>Les filtres et la sélection temporaire sont gérés dans le navigateur. L’hébergeur et le fournisseur d’images peuvent traiter des informations techniques. Les courriels adressés au support peuvent être traités pour répondre aux demandes. Ne transmettez aucun document d’identité, mot de passe ni donnée bancaire.</p>
+          <p>Pour les questions relatives à la confidentialité : <a className="underline" href="mailto:support@stayconnecthousing.fr">support@stayconnecthousing.fr</a>. Vous pouvez également consulter la <a className="underline" href="https://www.cnil.fr/">CNIL</a>. L’identification de l’éditeur et du responsable du traitement, les durées de conservation et les modalités de traitement restent à confirmer.</p>
         </section>
         <Link className="primary-button mt-8" href="/">Back to home</Link>
       </div>
