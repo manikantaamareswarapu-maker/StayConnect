@@ -38,7 +38,10 @@ export default function PropertyBrowser() {
       <div className="mb-5 flex items-center justify-between"><p aria-live="polite" className="text-sm text-slate-600">{filtered.length} sample {filtered.length===1?"home":"homes"}</p><button className="text-sm font-bold text-navy underline underline-offset-4" onClick={reset}>Reset filters</button></div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map(h=><article key={h.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-lg">
-          <div className="relative h-56 bg-slate-200 bg-cover bg-center" role="img" aria-label="Illustrative apartment interior" style={{backgroundImage:"url(https://images.unsplash.com/photo-"+h.image+"?auto=format&fit=crop&w=800&q=80)"}}>
+          <div className="relative h-56 bg-slate-200">
+            {/* Native responsive images keep the standalone static export independent of Next.js image optimization. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="h-full w-full object-cover" alt="Illustrative apartment interior" width={800} height={450} loading="lazy" decoding="async" src={"https://images.unsplash.com/photo-"+h.image+"?auto=format&fit=crop&w=800&q=80"} srcSet={[400,640,800].map(w=>"https://images.unsplash.com/photo-"+h.image+"?auto=format&fit=crop&w="+w+"&q=80 "+w+"w").join(", ")} sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
             <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy">Sample listing</span>
             <button type="button" aria-label={saved.includes(h.id)?"Remove "+h.title+" from saved homes":"Save "+h.title} aria-pressed={saved.includes(h.id)} className="absolute right-3 top-3 grid size-11 place-items-center rounded-full bg-white text-2xl text-navy shadow-sm" onClick={()=>setSaved(prev=>prev.includes(h.id)?prev.filter(id=>id!==h.id):[...prev,h.id])}>{saved.includes(h.id)?"♥":"♡"}</button>
           </div>
