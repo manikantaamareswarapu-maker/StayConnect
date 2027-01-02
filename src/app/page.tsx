@@ -33,7 +33,11 @@ export default function Home() {
           <div className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">This version uses fictional listings only. No real rentals, account registration, agent contact or payments are available.</div>
           <a className="mt-8 inline-block rounded-xl bg-coral px-7 py-4 font-bold text-navy" href="#sample-homes">Explore sample homes</a>
         </div>
-        <div className="min-h-[280px] rounded-3xl bg-slate-200 bg-cover bg-center shadow-xl sm:min-h-[460px]" role="img" aria-label="Illustrative furnished apartment interior" style={{backgroundImage:"url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85')"}} />
+        <div className="relative min-h-[280px] overflow-hidden rounded-3xl bg-slate-200 shadow-xl sm:min-h-[460px]">
+          {/* Native responsive image for static hosting. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="absolute inset-0 h-full w-full object-cover" alt="Illustrative furnished apartment interior" width={1200} height={800} fetchPriority="high" decoding="async" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85" srcSet={[480,768,1200].map(w=>"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w="+w+"&q=85 "+w+"w").join(", ")} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, calc(100vw - 48px)" />
+        </div>
       </section>
       <PropertyBrowser />
       <section id="about" className="mx-auto max-w-5xl px-6 py-16">

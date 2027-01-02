@@ -14,3 +14,10 @@ test('public demo is disconnected from the backend and noindex remains', () => {
   assert.match(read('src/lib/supabase-browser.ts'), /supabaseConfigured: boolean = false/);
   assert.match(read('src/app/layout.tsx'), /robots: \{ index: false, follow: false \}/);
 });
+
+test('demo hero uses responsive eager image; inactive notification bell is not in root layout', () => {
+  const page = read('src/app/page.tsx');
+  assert.match(page, /fetchPriority="high"/);
+  assert.match(page, /srcSet=/);
+  assert.doesNotMatch(read('src/app/layout.tsx'), /NotificationBell/);
+});
