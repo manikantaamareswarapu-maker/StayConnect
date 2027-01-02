@@ -27,7 +27,6 @@ export default function Home() {
       </header>
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 sm:py-20 lg:grid-cols-2">
         <div>
-          <p className="mb-5 text-sm font-semibold text-[#466b58]">Independent student project · Public demonstration</p>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl md:text-6xl">Your new home.<br/>Your new beginning.<br/><span className="text-[#466b58]">In France.</span></h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">Explore a prototype designed to make it easier for students to discover accommodation in Paris and Île-de-France.</p>
           <div className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">This version uses fictional listings only. No real rentals, account registration, agent contact or payments are available.</div>
